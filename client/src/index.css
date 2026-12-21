@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b0f14;
+    color: #e2e8f0;
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.tech-card {
+  @apply rounded-xl border border-slate-800 bg-[#111722]/90 backdrop-blur-sm;
+}

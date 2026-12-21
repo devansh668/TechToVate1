@@ -1,0 +1,47 @@
+# Render Blueprint — Target Deployment Topology (PDF Page 5)
+# Single Node.js Express web service + Persistent Disk mounted at /var/data
+services:
+  - type: web
+    name: techtovate-api
+    runtime: node
+    plan: starter
+    region: singapore
+    rootDir: .
+    buildCommand: npm ci && npm run build --workspace=server
+    startCommand: node server/dist/index.js
+    healthCheckPath: /health
+    disk:
+      name: techtovate-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STORAGE_MODE
+        value: sqlite
+      - key: DATABASE_PATH
+        value: /var/data/app.sqlite
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: CORS_ORIGIN
+        value: https://techtovate.com,https://www.techtovate.com
+      - key: JWT_SECRET
+        generateValue: true
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: EMAIL_PROVIDER
+        value: smtp
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        value: noreply@techtovate.com
+      - key: OUTBOX_POLL_INTERVAL_MS
+        value: "15000"
+      - key: SEED_ON_START
+        value: "true"
